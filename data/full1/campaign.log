@@ -1,0 +1,64 @@
+campaign full1  N=20/variant seed=20261211 cooldown=30s baseline=60s K=300 heap=2g  2026-12-10T22:53:23-05:00
+ptidej commit: e97f3f262970b02f4f4408bb35a8b0b04aa867d5
+preflight 2026-12-10T22:53:23-05:00
+  OK    container mongo_destination running
+  OK    container influxdb2 running
+  OK    container grafana running
+  OK    container sensor running
+  OK    container formula running
+  OK    governor=performance
+  OK    no_turbo=1
+  OK    firefox not running
+  OK    no other measured JVM
+  OK    load1=0.13
+  OK    MemAvailable=5459 MiB
+  INFO  top CPU users:
+          26.5 zsh
+           5.8 puller
+           4.0 ('cpu_dispatche
+           3.3 cpu_dispatcher
+           2.1 hwpc-sensor
+order: original alternative original original alternative original original alternative alternative alternative original alternative original original original alternative alternative original alternative original alternative original original alternative alternative alternative original alternative alternative original alternative original original alternative alternative alternative original original original alternative 
+[22:54:23] idle baseline before (60s) done
+[22:55:32] run 01 original    rc=0 wall=68.2s gen=54482ms
+[22:56:47] run 02 alternative rc=0 wall=44.9s gen=30764ms
+[22:58:25] run 03 original    rc=0 wall=68.1s gen=54548ms
+[23:00:02] run 04 original    rc=0 wall=67.0s gen=53284ms
+[23:01:16] run 05 alternative rc=0 wall=44.6s gen=30815ms
+[23:02:54] run 06 original    rc=0 wall=67.2s gen=53431ms
+[23:04:31] run 07 original    rc=0 wall=67.2s gen=53466ms
+[23:05:45] run 08 alternative rc=0 wall=44.5s gen=30663ms
+[23:07:00] run 09 alternative rc=0 wall=44.4s gen=30715ms
+[23:08:14] run 10 alternative rc=0 wall=44.4s gen=30654ms
+[23:09:52] run 11 original    rc=0 wall=67.4s gen=53724ms
+[23:11:06] run 12 alternative rc=0 wall=44.3s gen=30426ms
+[23:12:44] run 13 original    rc=0 wall=68.0s gen=54247ms
+[23:14:21] run 14 original    rc=0 wall=67.4s gen=53735ms
+[23:16:00] run 15 original    rc=0 wall=68.3s gen=54545ms
+[23:17:14] run 16 alternative rc=0 wall=44.3s gen=30541ms
+[23:18:29] run 17 alternative rc=0 wall=44.6s gen=30793ms
+[23:20:07] run 18 original    rc=0 wall=68.0s gen=54315ms
+[23:21:21] run 19 alternative rc=0 wall=44.3s gen=30686ms
+[23:22:58] run 20 original    rc=0 wall=67.2s gen=53653ms
+[23:24:13] run 21 alternative rc=0 wall=44.5s gen=30627ms
+[23:25:50] run 22 original    rc=0 wall=67.0s gen=53347ms
+[23:27:28] run 23 original    rc=0 wall=67.7s gen=53859ms
+[23:28:42] run 24 alternative rc=0 wall=44.2s gen=30539ms
+[23:29:56] run 25 alternative rc=0 wall=44.2s gen=30551ms
+[23:31:11] run 26 alternative rc=0 wall=44.7s gen=30822ms
+[23:32:49] run 27 original    rc=0 wall=68.3s gen=54600ms
+[23:34:03] run 28 alternative rc=0 wall=44.5s gen=30725ms
+[23:35:18] run 29 alternative rc=0 wall=44.2s gen=30408ms
+[23:36:55] run 30 original    rc=0 wall=67.0s gen=53374ms
+[23:38:09] run 31 alternative rc=0 wall=44.5s gen=30814ms
+[23:39:48] run 32 original    rc=0 wall=68.6s gen=55032ms
+[23:41:26] run 33 original    rc=0 wall=68.5s gen=54549ms
+[23:42:41] run 34 alternative rc=0 wall=44.5s gen=30723ms
+[23:43:55] run 35 alternative rc=0 wall=44.5s gen=30812ms
+[23:45:10] run 36 alternative rc=0 wall=44.4s gen=30672ms
+[23:46:48] run 37 original    rc=0 wall=67.9s gen=54246ms
+[23:48:26] run 38 original    rc=0 wall=68.1s gen=53924ms
+[23:50:03] run 39 original    rc=0 wall=67.6s gen=53894ms
+[23:51:18] run 40 alternative rc=0 wall=44.6s gen=30889ms
+[23:52:48] idle baseline after (60s) done
+campaign full1 done 2026-12-10T23:52:48-05:00: 40 runs, 0 failed

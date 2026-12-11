@@ -1,0 +1,8 @@
+,value
+runs,40
+all_same_output,True
+all_first_point_before_gen,True
+max_pickup_delay_s,5.20966747
+scope_ticks_missing_in_gen,0
+global_ticks_missing_in_gen,0
+idle_rapl_W,4.002227783203125

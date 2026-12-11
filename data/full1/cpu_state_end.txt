@@ -1,0 +1,6 @@
+governor:  4 performance
+epp:       4 performance
+no_turbo:  1
+perf_pct:  min=22 max=100
+cur_khz:   3200019 3200010 3200015 3200437
+ppd:       performance

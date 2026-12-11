@@ -1,3 +1,26 @@
+# local only
+.env
+.venv/
+__pycache__/
+*.pyc
+# created by the scripts on the measurement machine
+ptidej-Ptidej/
+campaigns/
+downloads/
+pilot/
+check/
+logs/
+d3.classpath
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+.DS_Store
+
+# --- Python (GitHub template) ---
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -221,3 +244,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# keep the campaign and run logs (collected data)
+!data/**/*.log

@@ -1,0 +1,89 @@
+# PowerAPI + InfluxDB + Grafana stack for the SOEN 6461 Power API lab.
+# Put this file (and .env) inside the power-api folder from the shared Drive,
+# next to config-sensor.json and config-formula.json.
+#
+#   docker compose up -d                    -> MongoDB, InfluxDB, Grafana
+#   docker compose --profile power up -d    -> also the sensor and the formula
+
+services:
+  mongo:
+    image: mongo
+    container_name: mongo_destination
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+  influxdb:
+    image: influxdb:2
+    container_name: influxdb2
+    ports:
+      - "8086:8086"
+    environment:
+      # Only applied the first time, when the influxdb-data volume is empty.
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUX_USER}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUX_PASSWORD}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUX_ORG}
+      DOCKER_INFLUXDB_INIT_BUCKET: power_consumption
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN}
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+      - influxdb-config:/etc/influxdb2
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana
+    container_name: grafana
+    network_mode: host
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD}
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - influxdb
+    restart: unless-stopped
+
+  # Same as run-sensor.sh. Uses the host network so config-sensor.json's
+  # mongodb://127.0.0.1 keeps working unchanged.
+  sensor:
+    image: powerapi/hwpc-sensor
+    container_name: sensor
+    profiles: ["power"]
+    network_mode: host
+    pid: host
+    privileged: true
+    volumes:
+      - /sys:/sys
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /tmp/powerapi-sensor-reporting:/reporting
+      - ./:/srv
+      - ./config-sensor.json:/config-sensor.json:ro
+    command: ["--config-file", "/config-sensor.json"]
+    depends_on:
+      - mongo
+
+  # Same as run-formula.sh. Host network so the 127.0.0.1 addresses for
+  # MongoDB and InfluxDB in config-formula.json keep working unchanged.
+  formula:
+    image: powerapi/smartwatts-formula
+    container_name: formula
+    profiles: ["power"]
+    network_mode: host
+    tty: true
+    volumes:
+      - ./config-formula.json:/config-formula.json:ro
+    command: ["--config-file", "/config-formula.json"]
+    depends_on:
+      - mongo
+      - influxdb
+      - sensor
+    restart: on-failure
+
+volumes:
+  mongo-data:
+  influxdb-data:
+  influxdb-config:
+  grafana-data:

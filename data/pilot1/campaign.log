@@ -1,0 +1,30 @@
+campaign pilot1  N=3/variant seed=6461 cooldown=30s baseline=30s K=300 heap=2g  2026-12-10T22:35:19-05:00
+ptidej commit: e97f3f262970b02f4f4408bb35a8b0b04aa867d5
+preflight 2026-12-10T22:35:19-05:00
+  OK    container mongo_destination running
+  OK    container influxdb2 running
+  OK    container grafana running
+  OK    container sensor running
+  OK    container formula running
+  OK    governor=performance
+  OK    no_turbo=1
+  OK    firefox not running
+  OK    no other measured JVM
+  OK    load1=0.39
+  OK    MemAvailable=5330 MiB
+  INFO  top CPU users:
+          25.2 zsh
+           6.3 puller
+           6.1 flatpak-system-
+           4.3 ('cpu_dispatche
+           3.7 cpu_dispatcher
+order: original alternative alternative original alternative original 
+[22:35:49] idle baseline before (30s) done
+[22:36:59] run 01 original    rc=0 wall=69.7s gen=54720ms
+[22:38:13] run 02 alternative rc=0 wall=44.5s gen=30866ms
+[22:39:28] run 03 alternative rc=0 wall=44.4s gen=30626ms
+[22:41:06] run 04 original    rc=0 wall=68.5s gen=54609ms
+[22:42:21] run 05 alternative rc=0 wall=44.4s gen=30674ms
+[22:43:58] run 06 original    rc=0 wall=67.3s gen=53573ms
+[22:44:58] idle baseline after (30s) done
+campaign pilot1 done 2026-12-10T22:44:58-05:00: 6 runs, 0 failed
