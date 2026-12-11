@@ -5,7 +5,7 @@ Energy consumption of the two Java code generators of [Ptidej PR 521](https://gi
 - **original** `padl.visitor.repository.JavaGenerator` (dispatch by reflection);
 - **alternative** `padl.alternativeVisitor.JavaAlternativelyPatterenedGenerator` (dispatch by `instanceof`).
 
-**Result** (20 runs per generator, 300 generations per run): the alternative uses **40 % less energy** (396 J instead of 665 J, SmartWatts process estimate) because it takes 43 % less time at about the same power. Mann–Whitney exact p = 1.5·10⁻¹¹. Report: [`report/main.pdf`](report/main.pdf).
+**Result** (20 runs per generator, 300 generations per run): the alternative uses **40 % less energy** (396 J instead of 665 J, SmartWatts process estimate) because it takes 43 % less time at about the same power. Mann–Whitney exact p = 1.5·10⁻¹¹.
 
 Authors: Ali Maher, Timéo Klein, Vinicius Mioto.
 
@@ -19,7 +19,6 @@ Authors: Ali Maher, Timéo Klein, Vinicius Mioto.
 | `analysis/` | Energy integration (`energy.py`) and statistics/figures (`stats.py`) |
 | `data/` | Raw data: `full1/` (campaign) and `pilot1/` (pilot) — schedule, per-run results, PowerAPI points |
 | `results/full1/` | Summary tables, tests, LaTeX table, figures |
-| `report/` | LaTeX source and PDF |
 
 ## Machine
 
